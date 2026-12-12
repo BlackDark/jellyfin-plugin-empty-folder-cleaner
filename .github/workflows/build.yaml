@@ -8,7 +8,7 @@ jobs:
   call:
     permissions:
       contents: read
-    uses: jellyfin/jellyfin-meta-plugins/.github/workflows/build.yaml@5f6990aa467ae0a6b62c91ad0502e3e1a53117ce # master
+    uses: jellyfin/jellyfin-meta-plugins/.github/workflows/build.yaml@88c3219ce7ff88b3ffadf8606ce59a443f192455 # master
     with:
       dotnet-version: "11.0.x"
       dotnet-target: "net10.0"
