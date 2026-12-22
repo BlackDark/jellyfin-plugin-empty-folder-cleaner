@@ -11,11 +11,7 @@ permissions:
 concurrency:
   group: ci-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-env:
-  # renovate: datasource=github-releases depName=rhysd/actionlint
-  ACTIONLINT_VERSION: "1.7.12"
-  # renovate: datasource=npm depName=renovate
-  RENOVATE_VERSION: "45.47.3"
+
 jobs:
   changes:
     if: ${{ !github.event.pull_request.draft }}
@@ -47,6 +43,7 @@ jobs:
             esac
           done < "$RUNNER_TEMP/changed-paths"
           { echo "code=$code"; echo "lint=$lint"; } >> "$GITHUB_OUTPUT"
+
   build:
     needs: changes
     if: needs.changes.outputs.code == 'true'
@@ -54,37 +51,17 @@ jobs:
     with:
       dotnet-version: "10.0.x"
       dotnet-target: "net10.0"
+
   test:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     uses: jellyfin/jellyfin-meta-plugins/.github/workflows/test.yaml@5ebf9f9455736773ab6f94cdb19fb903ece41b83
+
   lint:
     needs: changes
     if: needs.changes.outputs.lint == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          archive="actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
-          gh release download "v${ACTIONLINT_VERSION}" --repo rhysd/actionlint --pattern "$archive"
-          gh attestation verify "$archive" --repo rhysd/actionlint
-          tar -xzf "$archive" actionlint
-          ./actionlint -color
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 26.15.1
-          package-manager-cache: false
-      - run: npx --yes --package "renovate@${RENOVATE_VERSION}" -- renovate-config-validator --strict
-      - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
-        with:
-          inputs: .github/workflows
-          advanced-security: false
-          annotations: true
+    uses: BlackDark/agent-presets/.github/workflows/lint.yml@62b2ad26f13ccfbced844e3e6060e350d6cb9942 # v1.1.0
+
   check:
     if: always()
     needs: [changes, build, test, lint]
