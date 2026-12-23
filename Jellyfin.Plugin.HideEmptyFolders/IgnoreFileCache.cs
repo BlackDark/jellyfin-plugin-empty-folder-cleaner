@@ -23,7 +23,6 @@ public sealed class IgnoreFileCache
                 .Select(static e => !e.StartsWith('.') ? "." + e : e)
                 .ToFrozenSet(StringComparer.OrdinalIgnoreCase);
 
-            // Build list of folders to scan
             var scanFolders = config.ScanFolderPaths
                 .Where(static path => !string.IsNullOrWhiteSpace(path) && Directory.Exists(path))
                 .ToArray();

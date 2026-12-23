@@ -11,7 +11,7 @@ description: >
   subdirectories like TV show seasons), it removes .ignore files to make them visible.
   For directories without video content, it creates .ignore files to hide them from
   library views. Supports multiple scan directories, configurable video extensions,
-  and customizable scan intervals.
+  and an hourly scan schedule by default.
 category: "General"
 owner: "jellyfin"
 artifacts:
