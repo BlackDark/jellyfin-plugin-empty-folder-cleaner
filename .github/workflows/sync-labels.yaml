@@ -14,6 +14,6 @@ jobs:
     permissions:
       issues: write
       pull-requests: write
-    uses: jellyfin/jellyfin-meta-plugins/.github/workflows/sync-labels.yaml@bc9fc1361fe02e1702627da25391e341820ee42e # master
+    uses: jellyfin/jellyfin-meta-plugins/.github/workflows/sync-labels.yaml@4d89f036dcab06d3436423c920e43429f8dd0bef # master
     secrets:
       token: ${{ secrets.GITHUB_TOKEN }}
