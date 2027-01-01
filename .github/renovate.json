@@ -3,5 +3,13 @@
     "extends": [
         "github>jellyfin/.github//renovate-presets/default",
         "customManagers:githubActionsVersions"
+    ],
+    "packageRules": [
+        {
+            "description": "The build loads only on servers at least as new as these packages; they stay at the build.yaml targetAbi.",
+            "matchManagers": ["nuget"],
+            "matchPackageNames": ["Jellyfin.Controller", "Jellyfin.Data"],
+            "enabled": false
+        }
     ]
 }
