@@ -59,7 +59,8 @@ jobs:
         id: publish-assets
         uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # zizmor: ignore[superfluous-actions] handles release and manual inputs consistently # v3.0.4
         with:
-          prerelease: false
+          # ignorePrereleases below keeps nightlies out of the plugin manifest; old zips on this release would win there
+          prerelease: true
           fail_on_unmatched_files: true
           tag_name: nightly
           files: |
